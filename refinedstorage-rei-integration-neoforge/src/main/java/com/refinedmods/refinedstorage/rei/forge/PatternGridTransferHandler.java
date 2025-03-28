@@ -1,8 +1,9 @@
 package com.refinedmods.refinedstorage.rei.forge;
 
-import com.refinedmods.refinedstorage.api.grid.view.GridView;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
+import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepository;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
+import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridContainerMenu;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
@@ -36,13 +37,13 @@ class PatternGridTransferHandler extends AbstractTransferHandler {
         if (!(context.getMenu() instanceof PatternGridContainerMenu containerMenu)) {
             return Result.createNotApplicable();
         }
-        final GridView view = containerMenu.getView();
+        final ResourceRepository<GridResource> repository = containerMenu.getRepository();
         final List<EntryIngredient> inputs = context.getDisplay()
             .getInputEntries()
             .stream()
             .filter(ingredient -> !ingredient.isEmpty())
             .toList();
-        final List<EntryIngredient> autocraftable = getAutocraftableIngredients(view, inputs);
+        final List<EntryIngredient> autocraftable = getAutocraftableIngredients(repository, inputs);
         if (!transferRegularRecipe(context, containerMenu)) {
             transferProcessingRecipe(context, containerMenu);
         }
@@ -142,12 +143,12 @@ class PatternGridTransferHandler extends AbstractTransferHandler {
             .collect(Collectors.toList());
     }
 
-    private List<EntryIngredient> getAutocraftableIngredients(final GridView view,
+    private List<EntryIngredient> getAutocraftableIngredients(final ResourceRepository<GridResource> repository,
                                                               final List<EntryIngredient> ingredients) {
         return ingredients.stream().filter(ingredient -> getResources(ingredient)
                 .stream()
                 .map(ResourceAmount::resource)
-                .anyMatch(view::isAutocraftable))
+                .anyMatch(repository::isSticky))
             .toList();
     }
 

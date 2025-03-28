@@ -1,9 +1,10 @@
 package com.refinedmods.refinedstorage.rei.forge;
 
-import com.refinedmods.refinedstorage.api.grid.view.GridView;
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.list.MutableResourceList;
+import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepository;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
+import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.grid.AbstractCraftingGridContainerMenu;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
@@ -52,8 +53,8 @@ class CraftingGridTransferHandler extends AbstractTransferHandler {
         }
         final List<EntryIngredient> ingredients = defaultCraftingDisplay.getOrganisedInputEntries(3, 3);
         final MutableResourceList available = containerMenu.getAvailableListForRecipeTransfer();
-        final GridView view = containerMenu.getView();
-        final TransferInputs transferInputs = getTransferInputs(view, ingredients, available);
+        final ResourceRepository<GridResource> repository = containerMenu.getRepository();
+        final TransferInputs transferInputs = getTransferInputs(repository, ingredients, available);
         final TransferType type = transferInputs.getType();
         if (context.isActuallyCrafting()) {
             return doActuallyCrafting(context, containerMenu, type, transferInputs, ingredients);
@@ -104,7 +105,7 @@ class CraftingGridTransferHandler extends AbstractTransferHandler {
         containerMenu.transferRecipe(inputs);
     }
 
-    private TransferInputs getTransferInputs(final GridView view,
+    private TransferInputs getTransferInputs(final ResourceRepository<GridResource> repository,
                                              final List<EntryIngredient> ingredients,
                                              final MutableResourceList available) {
         final TransferInputs transferInputs = new TransferInputs();
@@ -113,27 +114,27 @@ class CraftingGridTransferHandler extends AbstractTransferHandler {
             if (ingredient.isEmpty()) {
                 continue;
             }
-            final TransferInput transferInput = toTransferInput(view, available, ingredient);
+            final TransferInput transferInput = toTransferInput(repository, available, ingredient);
             transferInputs.addInput(i, transferInput);
         }
         return transferInputs;
     }
 
-    private TransferInput toTransferInput(final GridView view,
+    private TransferInput toTransferInput(final ResourceRepository<GridResource> repository,
                                           final MutableResourceList available,
                                           final EntryIngredient ingredient) {
         final List<ItemStack> possibilities = convertIngredientToItemStacks(ingredient);
         for (final ItemStack possibility : possibilities) {
             final ItemResource possibilityResource = ItemResource.ofItemStack(possibility);
-            if (available.remove(possibilityResource, 1).isPresent()) {
+            if (available.remove(possibilityResource, 1) != null) {
                 return new TransferInput(ingredient, TransferInputType.AVAILABLE, null);
             }
         }
         final List<ItemResource> autocraftingPossibilities = possibilities
             .stream()
             .map(ItemResource::ofItemStack)
-            .filter(view::isAutocraftable)
-            .sorted(comparingLong(view::getAmount))
+            .filter(repository::isSticky)
+            .sorted(comparingLong(repository::getAmount))
             .toList();
         if (!autocraftingPossibilities.isEmpty()) {
             return new TransferInput(ingredient, TransferInputType.AUTOCRAFTABLE, autocraftingPossibilities.getFirst());

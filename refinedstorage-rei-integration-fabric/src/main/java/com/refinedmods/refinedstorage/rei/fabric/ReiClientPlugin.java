@@ -112,6 +112,24 @@ public class ReiClientPlugin implements REIClientPlugin {
             ContentIds.DISK_INTERFACE,
             Tags.DISK_INTERFACES
         );
+        groupItems(
+            registry,
+            tagName("autocrafters"),
+            ContentIds.AUTOCRAFTER,
+            Tags.AUTOCRAFTERS
+        );
+        groupItems(
+            registry,
+            tagName("autocrafter_managers"),
+            ContentIds.AUTOCRAFTER_MANAGER,
+            Tags.AUTOCRAFTER_MANAGERS
+        );
+        groupItems(
+            registry,
+            tagName("autocrafting_monitors"),
+            ContentIds.AUTOCRAFTING_MONITOR,
+            Tags.AUTOCRAFTING_MONITORS
+        );
     }
 
     @Override

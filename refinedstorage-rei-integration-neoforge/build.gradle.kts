@@ -25,6 +25,8 @@ refinedarchitect {
     neoForge()
     publishing {
         maven = true
+        curseForge = "1230647"
+        modrinth = "RGAJWsc3"
     }
 }
 
