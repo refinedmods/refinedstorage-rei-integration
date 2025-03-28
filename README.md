@@ -23,7 +23,6 @@ Adds support for:
     - [Refined Mods on GitHub](https://github.com/refinedmods)
 - [Crowdin](https://crowdin.com/project/refined-storage-rei-integration)
 - [Discord](https://discordapp.com/invite/VYzsydb)
-- [Twitter](https://twitter.com/refinedmods)
 
 ## Building
 

@@ -6,7 +6,7 @@ license = "MIT"
 modId = "refinedstorage_rei_integration"
 version = "${version}"
 displayName = "Refined Storage - REI Integration"
-displayURL = "https://refinedmods.com/refined-storage"
+displayURL = "https://refinedmods.com/refined-storage/addons/roughly-enough-items.html"
 authors = "Refined Mods"
 description = '''
 REI integration for Refined Storage.
@@ -14,7 +14,7 @@ REI integration for Refined Storage.
 [[dependencies.refinedstorage_rei_integration]]
 modId = "refinedstorage"
 type = "required"
-versionRange = "2.0.0-milestone.4.14"
+versionRange = "2.0.0-beta.1"
 side = "BOTH"
 [[dependencies.refinedstorage_rei_integration]]
 modId = "roughlyenoughitems"
