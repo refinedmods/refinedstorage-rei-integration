@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.0] - 2025-03-28
+
 ### Fixed
 
 -   Support for Refined Storage v2.0.0-beta.1.
@@ -91,7 +93,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Support for REI collapsable entries.
 -   Grid / REI search box synchronization options.
 
-[Unreleased]: https://github.com/refinedmods/refinedstorage-rei-integration/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/refinedmods/refinedstorage-rei-integration/compare/v1.0.0...HEAD
+
+[1.0.0]: https://github.com/refinedmods/refinedstorage-rei-integration/compare/v0.5.0...v1.0.0
 
 [0.5.0]: https://github.com/refinedmods/refinedstorage-rei-integration/compare/v0.4.0...v0.5.0
 
