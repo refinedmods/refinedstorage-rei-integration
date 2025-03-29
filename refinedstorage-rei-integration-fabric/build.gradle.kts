@@ -26,7 +26,9 @@ refinedarchitect {
     publishing {
         maven = true
         curseForge = "1230647"
+        curseForgeRequiredDependencies = listOf("fabric-api", "refined-storage", "roughly-enough-items")
         modrinth = "RGAJWsc3"
+        modrinthRequiredDependencies = listOf("fabric-api", "refined-storage", "rei")
     }
 }
 
