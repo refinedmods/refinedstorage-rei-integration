@@ -1,9 +1,8 @@
 package com.refinedmods.refinedstorage.rei.forge;
 
-import javax.annotation.Nullable;
-
 import me.shedaniel.rei.api.client.REIRuntime;
 import me.shedaniel.rei.api.client.gui.widgets.TextField;
+import org.jspecify.annotations.Nullable;
 
 public final class ReiHelper {
     private ReiHelper() {

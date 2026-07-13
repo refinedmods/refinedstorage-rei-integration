@@ -48,8 +48,9 @@ dependencies {
     compileOnly(project(":refinedstorage-rei-integration-common"))
     commonJava(project(path = ":refinedstorage-rei-integration-common", configuration = "commonJava"))
     commonResources(project(path = ":refinedstorage-rei-integration-common", configuration = "commonResources"))
-    modApi("com.refinedmods.refinedstorage:refinedstorage-fabric:${refinedstorageVersion}")
-    modApi("dev.architectury:architectury-fabric:${architecturyVersion}")
-    modApi("me.shedaniel.cloth:cloth-config-fabric:${clothConfigVersion}")
-    modApi("me.shedaniel:RoughlyEnoughItems-fabric:${reiVersion}")
+    api("com.refinedmods.refinedstorage:refinedstorage-fabric:${refinedstorageVersion}")
+    api("dev.architectury:architectury-fabric:${architecturyVersion}")
+    api("me.shedaniel.cloth:cloth-config-fabric:${clothConfigVersion}")
+    api("me.shedaniel:RoughlyEnoughItems-fabric:${reiVersion}")
+    api("me.shedaniel:RoughlyEnoughItems-api:${reiVersion}")
 }

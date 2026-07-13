@@ -6,7 +6,9 @@ import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepository
 import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.grid.AbstractCraftingGridContainerMenu;
+import com.refinedmods.refinedstorage.common.support.Colors;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
+import com.refinedmods.refinedstorage.common.util.ClientPlatformUtil;
 
 import java.awt.Color;
 import java.util.List;
@@ -22,7 +24,6 @@ import me.shedaniel.rei.api.common.util.CollectionUtils;
 import me.shedaniel.rei.plugin.common.BuiltinPlugin;
 import me.shedaniel.rei.plugin.common.displays.crafting.DefaultCraftingDisplay;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.item.ItemStack;
@@ -37,18 +38,25 @@ class CraftingGridTransferHandler extends AbstractTransferHandler {
     private static final Component CTRL_CLICK_TO_AUTOCRAFT = Component
         .translatable("gui.%s.transfer.ctrl_click_to_autocraft".formatted(MOD_ID))
         .withStyle(Style.EMPTY.withItalic(true).withColor(ChatFormatting.WHITE));
+    private static final Component CMD_CLICK_TO_AUTOCRAFT = Component
+        .translatable("gui.%s.transfer.cmd_click_to_autocraft".formatted(MOD_ID))
+        .withStyle(Style.EMPTY.withItalic(true).withColor(ChatFormatting.WHITE));
     private static final Component MISSING_BUT_ALL_AUTOCRAFTABLE = createAutocraftableHint(
         Component.translatable("gui.%s.transfer.missing_but_all_autocraftable".formatted(MOD_ID))
-    ).append("\n").append(CTRL_CLICK_TO_AUTOCRAFT);
+    ).append("\n").append(ClientPlatformUtil.isCommand()
+        ? CMD_CLICK_TO_AUTOCRAFT
+        : CTRL_CLICK_TO_AUTOCRAFT);
     private static final Component MISSING_BUT_AUTOCRAFTABLE = createAutocraftableHint(
         Component.translatable("gui.%s.transfer.missing_but_some_autocraftable".formatted(MOD_ID))
-    ).append("\n").append(CTRL_CLICK_TO_AUTOCRAFT);
+    ).append("\n").append(ClientPlatformUtil.isCommand()
+        ? CMD_CLICK_TO_AUTOCRAFT
+        : CTRL_CLICK_TO_AUTOCRAFT);
 
     @Override
     public Result handle(final Context context) {
         if (!(context.getMenu() instanceof AbstractCraftingGridContainerMenu containerMenu)
             || !context.getDisplay().getCategoryIdentifier().equals(BuiltinPlugin.CRAFTING)
-            || !(context.getDisplay() instanceof DefaultCraftingDisplay<?> defaultCraftingDisplay)) {
+            || !(context.getDisplay() instanceof DefaultCraftingDisplay defaultCraftingDisplay)) {
             return Result.createNotApplicable();
         }
         final List<EntryIngredient> ingredients = defaultCraftingDisplay.getOrganisedInputEntries(3, 3);
@@ -72,7 +80,7 @@ class CraftingGridTransferHandler extends AbstractTransferHandler {
     private Result doActuallyCrafting(final Context context, final AbstractCraftingGridContainerMenu containerMenu,
                                       final TransferType type, final TransferInputs transferInputs,
                                       final List<EntryIngredient> ingredients) {
-        if (type.canOpenAutocraftingPreview() && Screen.hasControlDown()) {
+        if (type.canOpenAutocraftingPreview() && ClientPlatformUtil.isCommandOrControlDown()) {
             final List<ResourceAmount> craftingRequests = transferInputs.createCraftingRequests();
             RefinedStorageClientApi.INSTANCE.openAutocraftingPreview(craftingRequests, context.getContainerScreen());
             return Result.createSuccessful().blocksFurtherHandling(false);
@@ -85,7 +93,7 @@ class CraftingGridTransferHandler extends AbstractTransferHandler {
     private static int getColor(final TransferType type) {
         return switch (type) {
             case MISSING -> MISSING_COLOR.getRGB();
-            case MISSING_BUT_ALL_AUTOCRAFTABLE, MISSING_BUT_SOME_AUTOCRAFTABLE -> AUTOCRAFTABLE_COLOR;
+            case MISSING_BUT_ALL_AUTOCRAFTABLE, MISSING_BUT_SOME_AUTOCRAFTABLE -> Colors.gridSlotAutocraftable;
             default -> 0;
         };
     }
@@ -169,7 +177,7 @@ class CraftingGridTransferHandler extends AbstractTransferHandler {
                     if (input.type() == TransferInputType.MISSING) {
                         renderSlotHighlight(graphics, slot, MISSING_COLOR.getRGB());
                     } else if (input.type() == TransferInputType.AUTOCRAFTABLE) {
-                        renderSlotHighlight(graphics, slot, AUTOCRAFTABLE_COLOR);
+                        renderSlotHighlight(graphics, slot, Colors.gridSlotAutocraftable);
                     }
                 }
             }

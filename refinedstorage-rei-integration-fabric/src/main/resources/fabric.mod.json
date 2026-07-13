@@ -19,6 +19,9 @@
     ],
     "rei_client": [
       "com.refinedmods.refinedstorage.rei.fabric.ReiClientPlugin"
+    ],
+    "rei_common": [
+      "com.refinedmods.refinedstorage.rei.fabric.ReiCommonPlugin"
     ]
   },
   "custom": {
@@ -32,9 +35,9 @@
   "depends": {
     "fabricloader": ">=0.14.6",
     "fabric-api": "*",
-    "minecraft": "~1.21",
-    "refinedstorage": ">=2.0.0-beta.1",
-    "roughlyenoughitems": ">=16",
-    "java": ">=17"
+    "minecraft": "~26.1",
+    "refinedstorage": ">=3.6.0",
+    "roughlyenoughitems": ">=26",
+    "java": ">=25"
   }
 }
