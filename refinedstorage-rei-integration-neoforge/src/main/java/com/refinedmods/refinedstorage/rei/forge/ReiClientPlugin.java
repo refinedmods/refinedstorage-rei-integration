@@ -13,12 +13,11 @@ import me.shedaniel.rei.api.client.registry.entry.CollapsibleEntryRegistry;
 import me.shedaniel.rei.api.client.registry.screen.ExclusionZones;
 import me.shedaniel.rei.api.client.registry.screen.ScreenRegistry;
 import me.shedaniel.rei.api.client.registry.transfer.TransferHandlerRegistry;
-import me.shedaniel.rei.api.common.entry.comparison.ItemComparatorRegistry;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import me.shedaniel.rei.forge.REIPluginClient;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
@@ -40,11 +39,6 @@ public class ReiClientPlugin implements REIClientPlugin {
     public void registerTransferHandlers(final TransferHandlerRegistry registry) {
         registry.register(new CraftingGridTransferHandler());
         registry.register(new PatternGridTransferHandler());
-    }
-
-    @Override
-    public void registerItemComparators(final ItemComparatorRegistry registry) {
-        Items.INSTANCE.getControllers().stream().map(Supplier::get).forEach(registry::registerComponents);
     }
 
     private Component tagName(final String name) {
@@ -140,7 +134,7 @@ public class ReiClientPlugin implements REIClientPlugin {
     private static void groupItems(
         final CollapsibleEntryRegistry registry,
         final Component name,
-        final ResourceLocation itemIdentifier,
+        final Identifier itemIdentifier,
         final TagKey<Item> tag
     ) {
         registry.group(itemIdentifier, name, EntryIngredients.ofItemTag(tag));

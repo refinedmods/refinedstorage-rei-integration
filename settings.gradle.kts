@@ -15,7 +15,7 @@ pluginManagement {
         }
     }
     plugins {
-        val refinedarchitectVersion: String by settings
+        val refinedarchitectVersion = settings.providers.gradleProperty("refinedarchitectVersion").get()
         id("com.refinedmods.refinedarchitect.root").version(refinedarchitectVersion)
         id("com.refinedmods.refinedarchitect.base").version(refinedarchitectVersion)
         id("com.refinedmods.refinedarchitect.common").version(refinedarchitectVersion)

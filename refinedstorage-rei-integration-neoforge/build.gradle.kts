@@ -36,13 +36,13 @@ base {
     archivesName.set("refinedstorage-rei-integration-neoforge")
 }
 
-val refinedstorageVersion: String by project
-val architecturyVersion: String by project
-val clothConfigVersion: String by project
-val reiVersion: String by project
+val refinedstorageVersion = providers.gradleProperty("refinedstorageVersion").get()
+val architecturyVersion = providers.gradleProperty("architecturyVersion").get()
+val clothConfigVersion = providers.gradleProperty("clothConfigVersion").get()
+val reiVersion = providers.gradleProperty("reiVersion").get()
 
-val commonJava by configurations.existing
-val commonResources by configurations.existing
+val commonJava = configurations.named("commonJava")
+val commonResources = configurations.named("commonResources")
 
 dependencies {
     compileOnly(project(":refinedstorage-rei-integration-common"))

@@ -2,12 +2,12 @@ package com.refinedmods.refinedstorage.rei.common;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public final class Common {
     public static final String MOD_ID = "refinedstorage_rei_integration";
 
-    public static final ResourceLocation SYNCHRONIZER_ID = ResourceLocation.fromNamespaceAndPath(
+    public static final Identifier SYNCHRONIZER_ID = Identifier.fromNamespaceAndPath(
         MOD_ID,
         "rei"
     );
@@ -18,7 +18,7 @@ public final class Common {
         "gui.%s.grid.synchronizer.help".formatted(MOD_ID)
     );
 
-    public static final ResourceLocation TWO_WAY_SYNCHRONIZER_ID = ResourceLocation.fromNamespaceAndPath(
+    public static final Identifier TWO_WAY_SYNCHRONIZER_ID = Identifier.fromNamespaceAndPath(
         MOD_ID,
         "rei_two_way"
     );
@@ -29,7 +29,7 @@ public final class Common {
         "gui.%s.grid.synchronizer.two_way.help".formatted(MOD_ID)
     );
 
-    public static final ResourceLocation FULLY_CHARGED_CONTROLLER_GROUP_ID = ResourceLocation.fromNamespaceAndPath(
+    public static final Identifier FULLY_CHARGED_CONTROLLER_GROUP_ID = Identifier.fromNamespaceAndPath(
         MOD_ID,
         "fully_charged_controller"
     );
