@@ -1,6 +1,5 @@
 package com.refinedmods.refinedstorage.rei.forge;
 
-import com.refinedmods.refinedstorage.common.grid.AutocraftableResourceHint;
 import com.refinedmods.refinedstorage.common.support.Colors;
 
 import me.shedaniel.math.Rectangle;
