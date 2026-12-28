@@ -21,7 +21,7 @@ class GridFocusedStackProvider implements FocusedStackProvider {
         if (resource == null) {
             return CompoundEventResult.pass();
         }
-        final PlatformResourceKey underlyingResource = resource.getResourceForRecipeMods();
+        final PlatformResourceKey underlyingResource = resource.getAutocraftingResource();
         if (underlyingResource == null) {
             return CompoundEventResult.pass();
         }

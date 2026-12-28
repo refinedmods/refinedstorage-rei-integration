@@ -16,7 +16,7 @@ import static com.refinedmods.refinedstorage.rei.common.Common.TWO_WAY_SYNCHRONI
 @Mod(Common.MOD_ID)
 public class ModInitializer {
     public ModInitializer(final IEventBus eventBus) {
-        if (FMLEnvironment.dist == Dist.CLIENT) {
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
             eventBus.addListener(ModInitializer::onClientSetup);
         }
     }

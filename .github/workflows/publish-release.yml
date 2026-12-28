@@ -7,11 +7,12 @@ on:
       - closed
 jobs:
   publish-release:
-    uses: refinedmods/refinedarchitect/.github/workflows/publish-release.yml@v1.0.0
+    uses: refinedmods/refinedarchitect/.github/workflows/publish-release.yml@v1.8.2
     secrets: inherit
     with:
       project-name: 'Refined Storage - REI Integration'
       mutation-testing: false
+      sonarqube: false
       javadoc: false
       curseforge: true
       modrinth: true

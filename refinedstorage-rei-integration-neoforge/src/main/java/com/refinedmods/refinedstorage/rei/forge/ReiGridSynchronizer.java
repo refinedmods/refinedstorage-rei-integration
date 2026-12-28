@@ -3,11 +3,10 @@ package com.refinedmods.refinedstorage.rei.forge;
 import com.refinedmods.refinedstorage.common.api.grid.GridSynchronizer;
 import com.refinedmods.refinedstorage.common.grid.NoopGridSynchronizer;
 
-import javax.annotation.Nullable;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.Nullable;
 
 import static com.refinedmods.refinedstorage.rei.common.Common.SYNCHRONIZER_HELP;
 import static com.refinedmods.refinedstorage.rei.common.Common.SYNCHRONIZER_TITLE;
@@ -43,7 +42,7 @@ public class ReiGridSynchronizer implements GridSynchronizer {
     }
 
     @Override
-    public ResourceLocation getSprite() {
+    public Identifier getSprite() {
         return twoWay ? NoopGridSynchronizer.ON_TWO_WAY : NoopGridSynchronizer.ON;
     }
 }

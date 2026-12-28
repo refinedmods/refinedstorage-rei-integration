@@ -5,6 +5,7 @@ import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepository
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridContainerMenu;
+import com.refinedmods.refinedstorage.common.support.Colors;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
 import java.util.List;
@@ -55,7 +56,7 @@ class PatternGridTransferHandler extends AbstractTransferHandler {
             } else {
                 result.tooltip(SOME_AUTOCRAFTABLE);
             }
-            result.color(AUTOCRAFTABLE_COLOR);
+            result.color(Colors.gridSlotAutocraftable);
             result.renderer(createAutocraftableRenderer(autocraftable));
         }
         return result.blocksFurtherHandling();
@@ -63,7 +64,7 @@ class PatternGridTransferHandler extends AbstractTransferHandler {
 
     private boolean transferRegularRecipe(final Context context, final PatternGridContainerMenu containerMenu) {
         if (context.getDisplay().getCategoryIdentifier().equals(BuiltinPlugin.CRAFTING)
-            && context.getDisplay() instanceof DefaultCraftingDisplay<?> defaultCraftingDisplay) {
+            && context.getDisplay() instanceof DefaultCraftingDisplay defaultCraftingDisplay) {
             transferCraftingRecipe(context, containerMenu, defaultCraftingDisplay);
             return true;
         } else if (context.getDisplay().getCategoryIdentifier().equals(BuiltinPlugin.STONE_CUTTING)) {
@@ -78,7 +79,7 @@ class PatternGridTransferHandler extends AbstractTransferHandler {
 
     private void transferCraftingRecipe(final Context context,
                                         final PatternGridContainerMenu containerMenu,
-                                        final DefaultCraftingDisplay<?> display) {
+                                        final DefaultCraftingDisplay display) {
         final List<List<ItemResource>> inputs = getItems(
             display.getOrganisedInputEntries(3, 3)
         );
@@ -159,7 +160,7 @@ class PatternGridTransferHandler extends AbstractTransferHandler {
                     final boolean autocraftable = autocraftableIngredients.stream()
                         .anyMatch(ingredient -> ingredient.stream().anyMatch(ing -> slot.getEntries().contains(ing)));
                     if (autocraftable) {
-                        renderSlotHighlight(graphics, slot, AUTOCRAFTABLE_COLOR);
+                        renderSlotHighlight(graphics, slot, Colors.gridSlotAutocraftable);
                     }
                 }
             }
