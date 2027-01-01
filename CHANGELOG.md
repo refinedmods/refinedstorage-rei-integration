@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.1.0] - 2027-01-01
+
 ### Added
 
 - Recipe transfer support for the Wireless Pattern Grid from Quartz Arsenal.
@@ -107,7 +109,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Support for REI collapsable entries.
 - Grid / REI search box synchronization options.
 
-[unreleased]: https://github.com/refinedmods/refinedstorage-rei-integration/compare/v2.0.0...HEAD
+[unreleased]: https://github.com/refinedmods/refinedstorage-rei-integration/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/refinedmods/refinedstorage-rei-integration/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/refinedmods/refinedstorage-rei-integration/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/refinedmods/refinedstorage-rei-integration/compare/v0.5.0...v1.0.0
 [0.5.0]: https://github.com/refinedmods/refinedstorage-rei-integration/compare/v0.4.0...v0.5.0
