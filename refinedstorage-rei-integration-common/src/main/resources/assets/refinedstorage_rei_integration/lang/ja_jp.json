@@ -8,6 +8,7 @@
   "gui.refinedstorage_rei_integration.transfer.missing_but_all_autocraftable": "アイテムが不足していますが、すべてオートクラフト可能です",
   "gui.refinedstorage_rei_integration.transfer.missing_but_some_autocraftable": "アイテムが不足していますが、いくつかはオートクラフト可能です",
   "gui.refinedstorage_rei_integration.transfer.ctrl_click_to_autocraft": "Ctrl + クリックでオートクラフト",
+  "gui.refinedstorage_rei_integration.transfer.cmd_click_to_autocraft": "CMD + click to autocraft",
   "gui.refinedstorage_rei_integration.transfer.all_autocraftable": "すべてオートクラフト可能です",
   "gui.refinedstorage_rei_integration.transfer.some_autocraftable": "いくつかはオートクラフト可能です"
 }

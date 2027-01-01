@@ -1,13 +1,14 @@
 {
   "gui.refinedstorage_rei_integration.grid.synchronizer": "REI",
-  "gui.refinedstorage_rei_integration.grid.synchronizer.help": "Sync the search box text to the REI filter.",
-  "gui.refinedstorage_rei_integration.grid.synchronizer.two_way": "REI two-way",
-  "gui.refinedstorage_rei_integration.grid.synchronizer.two_way.help": "Sync the search box text to the REI filter, and the REI filter to the search box text.",
-  "block.refinedstorage_rei_integration.controller.fully_charged": "Fully charged Controllers",
-  "gui.refinedstorage_rei_integration.transfer.missing": "Missing items",
-  "gui.refinedstorage_rei_integration.transfer.missing_but_all_autocraftable": "Missing items, all are autocraftable",
-  "gui.refinedstorage_rei_integration.transfer.missing_but_some_autocraftable": "Missing items, some are autocraftable",
-  "gui.refinedstorage_rei_integration.transfer.ctrl_click_to_autocraft": "CTRL + click to autocraft",
-  "gui.refinedstorage_rei_integration.transfer.all_autocraftable": "All are autocraftable",
-  "gui.refinedstorage_rei_integration.transfer.some_autocraftable": "Some are autocraftable"
+  "gui.refinedstorage_rei_integration.grid.synchronizer.help": "검색창 텍스트를 REI 필터와 동기화 합니다.",
+  "gui.refinedstorage_rei_integration.grid.synchronizer.two_way": "REI 양방향 동기화",
+  "gui.refinedstorage_rei_integration.grid.synchronizer.two_way.help": "검색창 텍스트를 REI 필터와 동기화하고, REI 필터를 검색창 텍스트와 동기화 합니다.",
+  "block.refinedstorage_rei_integration.controller.fully_charged": "완충된 컨트롤러",
+  "gui.refinedstorage_rei_integration.transfer.missing": "부족한 아이템",
+  "gui.refinedstorage_rei_integration.transfer.missing_but_all_autocraftable": "부족한 항목이 있지만 모두 자동 제작 가능합니다",
+  "gui.refinedstorage_rei_integration.transfer.missing_but_some_autocraftable": "부족한 항목 중 일부만 자동 제작 가능합니다",
+  "gui.refinedstorage_rei_integration.transfer.ctrl_click_to_autocraft": "CTRL + 클릭으로 자동 제작",
+  "gui.refinedstorage_rei_integration.transfer.cmd_click_to_autocraft": "CMD + click to autocraft",
+  "gui.refinedstorage_rei_integration.transfer.all_autocraftable": "모두 자동 제작 가능합니다",
+  "gui.refinedstorage_rei_integration.transfer.some_autocraftable": "일부 자동 제작 가능합니다"
 }

@@ -4,7 +4,7 @@ import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
 import com.refinedmods.refinedstorage.api.resource.repository.ResourceRepository;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
-import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridContainerMenu;
+import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.AbstractPatternGridContainerMenu;
 import com.refinedmods.refinedstorage.common.support.Colors;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
@@ -35,7 +35,7 @@ class PatternGridTransferHandler extends AbstractTransferHandler {
 
     @Override
     public Result handle(final Context context) {
-        if (!(context.getMenu() instanceof PatternGridContainerMenu containerMenu)) {
+        if (!(context.getMenu() instanceof AbstractPatternGridContainerMenu containerMenu)) {
             return Result.createNotApplicable();
         }
         final ResourceRepository<GridResource> repository = containerMenu.getRepository();
@@ -62,7 +62,7 @@ class PatternGridTransferHandler extends AbstractTransferHandler {
         return result.blocksFurtherHandling();
     }
 
-    private boolean transferRegularRecipe(final Context context, final PatternGridContainerMenu containerMenu) {
+    private boolean transferRegularRecipe(final Context context, final AbstractPatternGridContainerMenu containerMenu) {
         if (context.getDisplay().getCategoryIdentifier().equals(BuiltinPlugin.CRAFTING)
             && context.getDisplay() instanceof DefaultCraftingDisplay defaultCraftingDisplay) {
             transferCraftingRecipe(context, containerMenu, defaultCraftingDisplay);
@@ -78,7 +78,7 @@ class PatternGridTransferHandler extends AbstractTransferHandler {
     }
 
     private void transferCraftingRecipe(final Context context,
-                                        final PatternGridContainerMenu containerMenu,
+                                        final AbstractPatternGridContainerMenu containerMenu,
                                         final DefaultCraftingDisplay display) {
         final List<List<ItemResource>> inputs = getItems(
             display.getOrganisedInputEntries(3, 3)
@@ -88,7 +88,7 @@ class PatternGridTransferHandler extends AbstractTransferHandler {
         }
     }
 
-    private void transferStonecutterRecipe(final Context context, final PatternGridContainerMenu menu) {
+    private void transferStonecutterRecipe(final Context context, final AbstractPatternGridContainerMenu menu) {
         final List<List<ItemResource>> inputs = getItems(context.getDisplay().getInputEntries());
         final List<List<ItemResource>> outputs = getItems(context.getDisplay().getOutputEntries());
         final boolean valid = !inputs.isEmpty()
@@ -100,14 +100,14 @@ class PatternGridTransferHandler extends AbstractTransferHandler {
         }
     }
 
-    private void transferSmithingTableRecipe(final Context context, final PatternGridContainerMenu menu) {
+    private void transferSmithingTableRecipe(final Context context, final AbstractPatternGridContainerMenu menu) {
         final List<List<ItemResource>> inputs = getItems(context.getDisplay().getInputEntries());
         if (context.isActuallyCrafting() && inputs.size() == 3) {
             menu.transferSmithingTableRecipe(inputs.get(0), inputs.get(1), inputs.get(2));
         }
     }
 
-    private void transferProcessingRecipe(final Context context, final PatternGridContainerMenu menu) {
+    private void transferProcessingRecipe(final Context context, final AbstractPatternGridContainerMenu menu) {
         final List<List<ResourceAmount>> inputs = getResources(context.getDisplay().getInputEntries());
         final List<List<ResourceAmount>> outputs = getResources(context.getDisplay().getOutputEntries());
         if (context.isActuallyCrafting()) {
